@@ -1,21 +1,26 @@
 :root {
-    --bg-dark: #1a1a24;
-    --card-bg: #2c2c3e;
-    --primary-red: #e74c3c;
-    --text-light: #ffffff;
-    --text-muted: #a0a0b8;
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    --card-bg: #ffffff;
+    --text-main: #2d3748;
+    --text-muted: #718096;
+    --accent: #4a90e2;
+    --accent-hover: #357abd;
+    --success: #2ec4b6;
+    --error: #e71d36;
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    --radius: 16px;
 }
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 body {
-    background-color: var(--bg-dark);
-    color: var(--text-light);
+    background: var(--bg-gradient);
+    color: var(--text-main);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -25,97 +30,154 @@ body {
 
 .app-container {
     width: 100%;
-    max-width: 450px;
+    max-width: 420px;
     background: var(--card-bg);
-    border-radius: 16px;
-    padding: 25px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    padding: 24px;
 }
 
-.screen {
+header {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     align-items: center;
-    text-align: center;
-    width: 100%;
+    margin-bottom: 24px;
 }
 
-h1 { font-size: 1.8rem; margin-bottom: 5px; color: var(--primary-red); }
-h2 { font-size: 1.4rem; margin-bottom: 15px; }
-.subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; }
-hr { width: 100%; border: 0; hieght: 1px; background: #3d3d56; margin-bottom: 20px; }
-
-.form-group {
-    width: 100%;
-    margin-bottom: 25px;
-    text-align: left;
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
 }
 
-label { display: block; margin-bottom: 8px; color: var(--text-muted); }
-input[type="number"] {
-    width: 100%;
-    padding: 12px;
-    background: #151522;
-    border: 2px solid #3d3d56;
-    border-radius: 8px;
-    color: white;
-    font-size: 1.1rem;
-    text-align: center;
+.score-board {
+    font-size: 0.95rem;
+    font-weight: 600;
+    background: #edf2f7;
+    padding: 6px 14px;
+    border-radius: 20px;
+    color: var(--text-main);
 }
 
-/* Karte zum Umdrehen */
-#game-card {
+.flag-container {
     width: 100%;
-    height: 220px;
-    background: #151522;
-    border: 3px dashed var(--primary-red);
-    border-radius: 12px;
+    height: 200px;
     display: flex;
     justify-content: center;
     align-items: center;
-    cursor: pointer;
-    margin-bottom: 25px;
-    padding: 20px;
-    transition: transform 0.2s, background 0.2s;
+    background: #f8fafc;
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 24px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.02);
+    border: 1px solid #e2e8f0;
 }
 
-#game-card.card-revealed {
-    border-style: solid;
-    background: #232334;
+#flag-image {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
 }
 
-.card-front { color: var(--primary-red); font-weight: bold; }
-.card-back { display: none; }
-#game-card.card-revealed .card-front { display: none; }
-#game-card.card-revealed .card-back { display: block; }
-
-.role-title { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px; }
-#secret-word-display { font-size: 1.8rem; font-weight: bold; color: #2ecc71; }
-
-/* Buttons */
-.btn-main, .btn-secondary {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-.btn-main { background: var(--primary-red); color: white; }
-.btn-main:hover { background: #c0392b; }
-.btn-secondary { background: #7f8c8d; color: white; margin-top: 10px; }
-
-/* Auflösung */
-.resolution-box {
-    width: 100%;
-    background: #151522;
-    padding: 15px;
-    border-radius: 8px;
+#input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     margin-bottom: 20px;
-    border-left: 5px solid #2ecc71;
 }
-.resolution-box p { margin: 5px 0; }
 
-.hidden { display: none !important; }
+input[type="text"] {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.2s ease;
+    background: #f8fafc;
+    text-align: center;
+    font-weight: 500;
+}
+
+input[type="text"]:focus {
+    border-color: var(--accent);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.1);
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background: var(--accent-hover);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+#result-section {
+    margin-top: 10px;
+    padding-top: 20px;
+    border-top: 1px solid #edf2f7;
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#feedback-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.correct { color: var(--success); }
+.wrong { color: var(--error); }
+
+.fun-fact-box {
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    border: 1px solid #edf2f7;
+}
+
+.fun-fact-box strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#next-btn {
+    background: var(--text-main);
+}
+
+#next-btn:hover {
+    background: #1a202c;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
